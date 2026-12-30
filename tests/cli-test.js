@@ -829,3 +829,18 @@ QUnit.module('codemod-cli', function (hooks) {
     });
   });
 });
+
+QUnit.module('unknown commands', function () {
+  QUnit.test('exits non-zero for an unknown global command', async function (assert) {
+    try {
+      await execa(EXECUTABLE_PATH, ['adsfasdf']);
+      assert.ok(false, 'expected unknown command to fail');
+    } catch (e) {
+      assert.notEqual(e.exitCode, 0, 'exited non-zero');
+      assert.ok(
+        /Unknown command/i.test(e.stderr) || /Unknown command/i.test(e.stdout),
+        'mentions unknown command'
+      );
+    }
+  });
+});
