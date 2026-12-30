@@ -29,6 +29,7 @@ if (importLocal(__filename) || insideProject()) {
     .locale('en')
     .commandDir('../commands/local')
     .demandCommand()
+    .strictCommands()
     .help()
     .epilog('For more information, see https://github.com/rwjblue/codemod-cli')
     .parse();
@@ -37,6 +38,7 @@ if (importLocal(__filename) || insideProject()) {
     .locale('en')
     .commandDir('../commands/global')
     .demandCommand()
+    .strictCommands()
     .help()
     .epilog('For more information, see https://github.com/rwjblue/codemod-cli')
     .parse();
